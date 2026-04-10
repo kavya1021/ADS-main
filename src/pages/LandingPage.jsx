@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { loginUser, registerUser } from '../services/authService';
 import { useAuth } from '../hooks/useAuth';
-import { AuroraBackground } from '../components/ui/aurora-background';
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -62,7 +61,7 @@ export default function LandingPage() {
   };
 
   return (
-    <AuroraBackground>
+    <div style={{ minHeight: "100vh", background: "var(--bg-main)", overflow: "hidden" }}>
       <div style={{ minHeight: "100vh", width: "100vw", display: "flex", background: "transparent", overflow: "hidden" }}>
         {/* Left side: Cinematic Hero Text */}
         <div className="desktop-only" style={{ flex: 1.4, background: "var(--brand-color)", position: "relative", display: "flex", alignItems: "center", padding: "80px" }}>
@@ -162,6 +161,4 @@ export default function LandingPage() {
           </div>
         </div>
       </div>
-    </AuroraBackground>
-  );
-}
+    </div>

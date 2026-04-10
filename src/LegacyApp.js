@@ -16,7 +16,6 @@ import {
 import { db } from "./services/firebaseConfig";
 import { BOARD_TYPES, AVAILABILITY, TRAFFIC_LEVELS, WEATHER_LIST, ROAD_REACH, USERS as STATIC_USERS, SEEDS } from "./utils/constants";
 import { useAuth } from "./hooks/useAuth";
-import { AuroraBackground } from "./components/ui/aurora-background";
 import { IoHomeOutline, IoVideocamOutline, IoCameraOutline, IoShareSocialOutline, IoHeartOutline } from 'react-icons/io5';
 
 var h = React.createElement;
@@ -245,7 +244,7 @@ function LoginScreen(p) {
       else { setErr("Invalid email or password."); setLoading(false); }
     }, 600);
   }
-  return h(AuroraBackground, {},
+  return h("div", { style: { minHeight: "100vh", background: "var(--bg-main)" } },
     h("div", { style: { height: "100vh", width: "100vw", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", background: "transparent" } },
       h("div", { style: { position: "absolute", top: -150, left: -100, width: 400, height: 400, background: "var(--brand-color)", borderRadius: "50%", filter: "blur(120px)", opacity: 0.3, zIndex: 0 } }),
       h("div", { style: { position: "absolute", bottom: -150, right: -100, width: 500, height: 500, background: "#F43F5E", borderRadius: "50%", filter: "blur(140px)", opacity: 0.2, zIndex: 0 } }),
@@ -3894,7 +3893,7 @@ export default function App() {
   );
 
   // ─── RENDER ───────────────────────────────────────────────
-  return h(AuroraBackground, {},
+  return h("div", { style: { minHeight: "100vh", background: "var(--bg-main)" } },
     h("div", {
       style: { height: "100vh", width: "100vw", display: "flex", flexDirection: isMobile ? "column" : "row", fontFamily: "'Inter',system-ui,sans-serif", background: "transparent", position: "relative", overflow: "hidden" }
     },
