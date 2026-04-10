@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MINSL</string>
+    <string name="title_activity_main">MINSL</string>
+    <string name="package_name">com.minsl.outdoor</string>
+    <string name="custom_url_scheme">com.minsl.outdoor</string>
+</resources>

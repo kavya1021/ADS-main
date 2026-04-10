@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* THE ULTRA-PREMIUM "V3" PALETTE - SILK & SILVER */
+  --brand-color: #020617; 
+  --brand-accent: #6366F1; /* Indigo */
+  --brand-accent-glow: rgba(99, 102, 241, 0.15);
+  
+  /* Modern Neutral Backgrounds */
+  --bg-main: #FDFDFD;
+  --bg-surface: rgba(255, 255, 255, 0.85);
+  --bg-muted: #F8FAFC;
+  --bg-glass: rgba(255, 255, 255, 0.75);
+  --bg-modal: rgba(2, 6, 23, 0.4);
+
+  /* Typography */
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-tertiary: #94A3B8;
+
+  /* Glassmorphism Specs */
+  --glass-blur: 24px;
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --glass-shadow: 0 8px 32px -4px rgba(2, 6, 23, 0.08);
+
+  /* Borders & Radius */
+  --border-light: #E2E8F0;
+  --border-thin: rgba(226, 232, 240, 0.5);
+  --border-active: #6366F1;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+
+  /* High-end Animations */
+  --ease-elastic: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: 0.15s var(--ease-smooth);
+  --transition-normal: 0.3s var(--ease-smooth);
+}
+
+[data-theme="dark"] {
+  /* THE ULTRA-PREMIUM "V3" PALETTE - OBSIDIAN & NEON */
+  --brand-color: #F8FAFC;
+  --brand-accent: #38BDF8; /* Sky Blue */
+  --brand-accent-glow: rgba(56, 189, 248, 0.2);
+
+  --bg-main: #0B0E14;
+  --bg-surface: rgba(30, 41, 59, 0.7);
+  --bg-muted: #1E293B;
+  --bg-glass: rgba(15, 23, 42, 0.7);
+  --bg-modal: rgba(0, 0, 0, 0.8);
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #64748B;
+
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  
+  --border-light: #334155;
+  --border-thin: rgba(51, 65, 85, 0.5);
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, .outfit {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Glassmorphism Core */
+.glass-v3 {
+  background: var(--bg-glass);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.airbnb-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s var(--ease-elastic), box-shadow 0.3s ease;
+}
+
+.airbnb-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.15);
+}
+
+/* Bento Grid System */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.bento-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: var(--transition-normal);
+}
+
+/* Floating Dock Design */
+.premium-dock {
+  background: rgba(2, 6, 23, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 99px;
+  padding: 8px 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* High-End Buttons */
+.airbnb-btn {
+  background: var(--brand-color);
+  color: var(--bg-main);
+  border: 1px solid transparent;
+  padding: 12px 24px;
+  border-radius: 99px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.airbnb-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px var(--brand-accent-glow);
+  background: var(--brand-accent);
+}
+
+/* Custom Inputs */
+.airbnb-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--bg-muted);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  transition: var(--transition-fast);
+}
+
+.airbnb-input:focus {
+  outline: none;
+  background: var(--bg-main);
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 4px var(--brand-accent-glow);
+}
+
+/* Animations */
+@keyframes fluid-up {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-v3 {
+  animation: fluid-up 0.6s var(--ease-elastic) forwards;
+}
+
+/* Desktop Sidebar Overhaul */
+.airbnb-sidebar {
+  background: var(--bg-glass);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border-right: 1px solid var(--glass-border);
+  padding: 32px 24px;
+}
+
+/* Mobile Adjustments - High End */
+@media (max-width: 768px) {
+  .airbnb-sidebar {
+    position: fixed;
+    bottom: calc(72px + var(--safe-bottom) + 12px);
+    left: 12px;
+    right: 12px;
+    top: auto;
+    width: auto !important;
+    height: auto !important;
+    max-height: 80vh !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--glass-border) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2) !important;
+    padding: 20px !important;
+    z-index: 4000;
+  }
+
+  .mobile-nav-bar {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    height: 64px;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 99px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 5000;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+
+  .mobile-nav-item {
+    color: rgba(255,255,255,0.5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: var(--transition-fast);
+  }
+
+  .mobile-nav-item.active {
+    color: var(--brand-accent);
+    transform: translateY(-2px);
+  }
+}
+
+/* Specific Bento Components */
+.bento-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.bento-label {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+}
+
+.bento-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+/* Custom Scrollbar Premium */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
